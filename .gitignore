@@ -1,0 +1,7 @@
+backend-java/.idea
+backend-java/target
+lambda-authorizer-java/.idea
+lambda-authorizer-java/target
+terraform/.terraform
+terraform/terraform.lock.hcl
+*.pptx

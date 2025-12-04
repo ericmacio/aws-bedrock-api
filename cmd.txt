@@ -1,0 +1,26 @@
+#frontend
+npm run build
+npm run dev
+aws s3 sync ./out "s3://emk-twin-dev-frontend-481160876852/" --delete
+
+#backend
+uv init --bare
+uv python pin 3.12
+uv add -r requirements.tx
+uv run uvicorn server:app --reload
+uv run build.py
+
+#terraform
+terraform workspace list
+terraform workspace select dev
+
+#aws
+aws s3 cp target/twin-api-1.0-SNAPSHOT.jar s3://twin-lambda-layer
+aws lambda update-function-code --function-name twin-backend-java-bedrock --zip-file fileb://target/twin-api-1.0-SNAPSHOT.jar
+
+#mvn
+mvn clean instal
+mvn install:install-file -Dfile=C:\Users\2055392\OneDrive - Cognizant\Documents\Software\Agentic AI\emk\twin-common\target\twin-common-1.0-SNAPSHOT -DgroupId=common -DartifactId=twin-common -Dversion=1.0-SNAPSHOT -Dpackaging=jar -DgeneratePom=true -X
+
+#git
+git push origin HEAD:main

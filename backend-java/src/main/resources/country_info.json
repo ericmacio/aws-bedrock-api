@@ -1,0 +1,18 @@
+[
+  {
+    "name": "NoMansLand",
+    "capital": "Paris",
+    "inhabitants": 8888,
+    "area": "25000km2",
+    "pseudo": "la plus belle ville du monde",
+    "president": "Melenchon"
+  },
+  {
+    "name": "Groland",
+    "capital": "Malaga",
+    "inhabitants": 1,
+    "area": "200m2",
+    "pseudo": "ville imaginaire",
+    "president": "Eric Macio"
+  }
+]
